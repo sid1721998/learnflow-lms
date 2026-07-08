@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "LearnFlow LMS"
+version = "1.0.0"
+id = "artifacts/learnflow"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 24363
+
+[services.development]
+run = "pnpm --filter @workspace/learnflow run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/learnflow", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/learnflow/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "24363"
+BASE_PATH = "/"

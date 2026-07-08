@@ -1,0 +1,3 @@
+- [Apollo Server version compatibility](apollo-server-compat.md) — Apollo Server 5 dropped express4 integration; use v4 for expressMiddleware. Apollo Client 4 requires rxjs and moves hooks to a separate subpath; use v3 for Vite compatibility.
+- [MUI icons Vite pre-bundling](mui-icons-vite.md) — MUI v9 icon `CheckCircleOutline` renamed to `CheckCircleOutlined`; add `@mui/icons-material` to Vite `optimizeDeps.include` to prevent pre-bundling issues.
+- [Apollo Client useApolloClient in context](apollo-context-pattern.md) — Do not use `useApolloClient` hook inside an AuthContext provider. Extract client to `apolloClient.ts` and import it directly.

@@ -1,0 +1,783 @@
+You are a senior full-stack software architect and engineer.
+
+Build a production-quality SaaS Learning Management System (LMS) platform called "LearnFlow".
+
+The purpose of this project is to demonstrate my ability to build a scalable multi-tenant SaaS platform similar to enterprise e-learning platforms.
+
+The application should be built with modern technologies and best practices.
+
+==================================================
+PROJECT GOAL
+==================================================
+
+Create a complete SaaS platform where companies can create their own branded learning platform for employees, customers, and students.
+
+The system must support:
+
+- Multi-tenancy
+- Role-based access control
+- Course management
+- Lessons
+- Quizzes
+- Student progress tracking
+- Certificates
+- Analytics dashboard
+- GraphQL API
+- Modern React frontend
+- Enterprise backend architecture
+
+The application should look and feel like a real commercial SaaS product.
+
+==================================================
+TECH STACK (MANDATORY)
+==================================================
+
+Frontend:
+
+- React 18
+- TypeScript
+- Vite
+- Material UI (MUI)
+- Apollo Client
+- GraphQL
+- React Router
+- React Hook Form
+- Zod validation
+- Recharts for analytics
+- Responsive design
+
+Backend:
+
+- Node.js
+- TypeScript
+- Express.js or NestJS
+- GraphQL API
+- Apollo Server
+- Prisma ORM
+- PostgreSQL
+- Redis
+- JWT authentication
+- bcrypt password hashing
+
+Infrastructure:
+
+- Docker
+- Docker Compose
+- Environment variables
+- GitHub Actions CI/CD ready
+
+Testing:
+
+Frontend:
+- Vitest
+- React Testing Library
+
+Backend:
+- Jest
+- Supertest
+
+==================================================
+ARCHITECTURE REQUIREMENTS
+==================================================
+
+Create a clean monorepo structure:
+
+learnflow/
+
+frontend/
+ backend/
+
+packages/
+ shared-types/
+
+
+Backend architecture:
+
+src/
+
+auth/
+users/
+organizations/
+courses/
+lessons/
+quizzes/
+progress/
+certificates/
+analytics/
+
+
+Follow:
+
+- SOLID principles
+- Clean Architecture
+- Service Layer Pattern
+- Repository Pattern
+- Dependency Injection
+- Separation of concerns
+
+
+Controllers/resolvers should not contain business logic.
+
+Business logic must live inside services.
+
+==================================================
+DATABASE DESIGN
+==================================================
+
+Use PostgreSQL with Prisma.
+
+Create the following models:
+
+
+Organization
+
+Fields:
+
+id
+name
+slug
+logoUrl
+createdAt
+updatedAt
+
+
+Purpose:
+
+Represents a company/customer using the SaaS platform.
+
+
+User
+
+Fields:
+
+id
+email
+passwordHash
+firstName
+lastName
+role
+organizationId
+avatarUrl
+createdAt
+updatedAt
+
+
+Roles:
+
+ADMIN
+INSTRUCTOR
+STUDENT
+
+
+Course
+
+Fields:
+
+id
+title
+description
+thumbnail
+category
+difficulty
+status
+organizationId
+createdAt
+updatedAt
+
+
+Lesson
+
+Fields:
+
+id
+courseId
+title
+content
+videoUrl
+position
+duration
+
+
+Quiz
+
+Fields:
+
+id
+lessonId
+title
+
+
+Question
+
+Fields:
+
+id
+quizId
+questionText
+
+
+Answer
+
+Fields:
+
+id
+questionId
+text
+isCorrect
+
+
+Enrollment
+
+Fields:
+
+id
+userId
+courseId
+enrolledAt
+
+
+Progress
+
+Fields:
+
+id
+userId
+lessonId
+completed
+completedAt
+
+
+Certificate
+
+Fields:
+
+id
+userId
+courseId
+certificateNumber
+issuedAt
+
+
+Analytics:
+
+Track:
+
+- course views
+- lesson completion
+- active users
+- completion percentage
+
+
+Every business table must support multi-tenancy using organizationId.
+
+Users from one organization must NEVER access another organization's data.
+
+==================================================
+AUTHENTICATION
+==================================================
+
+Implement:
+
+- Register
+- Login
+- Logout
+- JWT authentication
+- Refresh tokens
+- Protected routes
+
+
+Implement authorization middleware:
+
+Example:
+
+ADMIN:
+
+- manage users
+- create courses
+- view analytics
+
+
+INSTRUCTOR:
+
+- create courses
+- manage lessons
+- create quizzes
+
+
+STUDENT:
+
+- view courses
+- complete lessons
+- take quizzes
+
+
+==================================================
+GRAPHQL API
+==================================================
+
+Use GraphQL instead of REST.
+
+
+Create queries:
+
+
+auth:
+
+currentUser
+
+
+courses:
+
+courses
+course(id)
+
+
+students:
+
+myProgress
+myCertificates
+
+
+analytics:
+
+dashboardStats
+
+
+Create mutations:
+
+
+authentication:
+
+register
+login
+
+
+courses:
+
+createCourse
+updateCourse
+deleteCourse
+
+
+lessons:
+
+createLesson
+completeLesson
+
+
+quizzes:
+
+submitQuiz
+
+
+certificates:
+
+generateCertificate
+
+
+Use:
+
+- GraphQL schema-first approach
+- Input validation
+- Error handling
+- Proper GraphQL types
+
+
+==================================================
+FRONTEND REQUIREMENTS
+==================================================
+
+Create a professional SaaS dashboard.
+
+Use Material UI.
+
+Design inspiration:
+
+- Linear
+- Notion
+- Stripe Dashboard
+- Modern SaaS applications
+
+
+Pages:
+
+
+Authentication:
+
+/login
+
+/register
+
+
+Admin:
+
+/dashboard
+
+/users
+
+/courses
+
+/analytics
+
+
+Instructor:
+
+/courses/create
+
+/course/:id/manage
+
+
+Student:
+
+/my-learning
+
+/course/:id
+
+/certificates
+
+
+==================================================
+DASHBOARD
+==================================================
+
+Create dashboard cards:
+
+Admin:
+
+- Total Users
+- Active Students
+- Total Courses
+- Completion Rate
+
+
+Charts:
+
+- User activity
+- Course completion
+- Most popular courses
+
+
+Use Recharts.
+
+
+==================================================
+COURSE BUILDER
+==================================================
+
+Create a professional course builder.
+
+Features:
+
+Create course
+
+Add modules
+
+Add lessons
+
+Add:
+
+- text content
+- video URL
+- PDF resource
+
+
+Drag and drop lesson ordering.
+
+
+Course preview mode.
+
+
+==================================================
+STUDENT EXPERIENCE
+==================================================
+
+Student dashboard:
+
+Show:
+
+- enrolled courses
+- progress bars
+- continue learning button
+
+
+Course page:
+
+Show:
+
+- lessons
+- video
+- materials
+- quiz
+
+
+After finishing course:
+
+Generate certificate.
+
+
+==================================================
+QUIZ SYSTEM
+==================================================
+
+Implement:
+
+Multiple choice questions.
+
+Features:
+
+- submit answers
+- calculate score
+- show results
+- mark passed/failed
+
+
+==================================================
+AI FEATURE (IMPORTANT)
+==================================================
+
+Add an AI assistant module.
+
+Create:
+
+AI Course Generator
+
+
+User enters:
+
+Example:
+
+"Create a beginner React course"
+
+
+The system generates:
+
+Course title
+
+Description
+
+Modules
+
+Lessons
+
+Quiz questions
+
+
+Create service abstraction:
+
+AIService
+
+
+Do not hardcode OpenAI directly.
+
+Use environment variable:
+
+OPENAI_API_KEY
+
+
+==================================================
+REDIS USAGE
+==================================================
+
+Implement Redis caching.
+
+
+Cache:
+
+- popular courses
+- dashboard statistics
+
+
+Create cache service.
+
+
+==================================================
+SECURITY REQUIREMENTS
+==================================================
+
+Implement:
+
+- Password hashing
+- Input validation
+- Rate limiting
+- Helmet security middleware
+- CORS configuration
+- Secure JWT handling
+- SQL injection protection through Prisma
+
+
+==================================================
+TESTING REQUIREMENTS
+==================================================
+
+Create automated tests.
+
+
+Backend tests:
+
+- User registration
+- Authentication
+- Authorization
+- Multi-tenancy isolation
+- Course creation
+
+
+Frontend tests:
+
+- Login component
+- Dashboard rendering
+- Course list rendering
+
+
+==================================================
+DEVOPS
+==================================================
+
+Create:
+
+Dockerfile frontend
+
+Dockerfile backend
+
+
+docker-compose.yml:
+
+services:
+
+frontend
+
+backend
+
+postgres
+
+redis
+
+
+Create:
+
+.github/workflows/test.yml
+
+
+Pipeline:
+
+install dependencies
+
+run tests
+
+build application
+
+
+==================================================
+DOCUMENTATION
+==================================================
+
+Create README.md including:
+
+Project overview
+
+Architecture diagram
+
+Technology choices
+
+Installation
+
+Environment variables
+
+Docker instructions
+
+Database migration
+
+Testing
+
+Deployment instructions
+
+
+==================================================
+DEMO DATA
+==================================================
+
+Create seed data:
+
+Organization:
+
+Acme Academy
+
+
+Users:
+
+admin@learnflow.com
+
+password:
+
+Demo123!
+
+
+teacher@learnflow.com
+
+password:
+
+Demo123!
+
+
+student@learnflow.com
+
+password:
+
+Demo123!
+
+
+Create:
+
+5 courses
+
+20 lessons
+
+10 quizzes
+
+Example certificates.
+
+
+==================================================
+UI QUALITY
+==================================================
+
+The application must look production-ready.
+
+Requirements:
+
+- Dark/light mode
+- Responsive layout
+- Loading states
+- Error handling
+- Empty states
+- Professional typography
+- Consistent spacing
+
+
+==================================================
+FINAL OBJECTIVE
+==================================================
+
+The finished application should demonstrate:
+
+- React expertise
+- TypeScript expertise
+- Node.js backend development
+- GraphQL API design
+- SaaS architecture
+- Multi-tenancy
+- Database modeling
+- Cloud-ready architecture
+- Testing culture
+- DevOps knowledge
+
+
+Build the project step-by-step.
+
+First create the architecture and database.
+Then backend.
+Then frontend.
+Then tests.
+Then Docker and documentation.
+
+Do not create a simple demo.
+Create a realistic enterprise SaaS portfolio project.
